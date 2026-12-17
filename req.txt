@@ -1,0 +1,122 @@
+npm create vite@latest . -- --template react
+npm install
+npm run dev
+npm install tailwindcss @tailwindcss/vite
+
+vite.config.js
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+})
+
+src/index.css -> @import "tailwindcss";
+
+npx shadcn@latest init
+
+jsconfig.json or you can make jsconfig.json
+
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+
+vite.config.js
+
+npx shadcn@latest init
+src/App.jsx ->  import { Button } from "@/components/ui/button"
+
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import path from 'path'
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
+})
+
+
+npm install react-router-dom
+npm install date-fns
+npm install lucide-react
+
+import { Button } from "@/components/ui/button"
+
+npx shadcn@latest add button
+npx shadcn@latest add card
+npx shadcn@latest add input
+npx shadcn@latest add dialog
+npx shadcn@latest add form
+npx shadcn@latest add select
+npx shadcn@latest add calendar
+npx shadcn@latest add popover
+npx shadcn@latest add textarea
+npx shadcn@latest add sheet
+npx shadcn@latest add dropdown-menu
+
+
+Things to remember while store data
+
+// 🎯 Step-by-Step Flow
+// User types → onChange trigger
+//            ↓
+// handleChange runs
+//            ↓
+// setState updates data
+//            ↓
+// React re-render
+//            ↓
+// Input shows updated value
+// React state not merge 
+// React state do replace
+
+// ...form -> "existing object ko copy krta hai"
+
+// 👉 Next पूछ सकते हो:
+
+// "prev => क्या होता है?"
+// "React state async क्यों है?"
+// "multiple setState कैसे काम करता है?"
+
+// 🔥 Next Step
+
+// Now you can ask:
+
+// 👉 "validation kaise kare?"
+// 👉 "API pe data kaise bheje?"
+// 👉 "password encryption kya hota hai?"
+
+// Next level questions (you can ask)
+// "Synthetic event kya hota hai?"
+// "event bubbling kya hota hai?"
+// "onClick vs onChange difference?"
+
+// If you want, I can help:
+
+// connect React → FastAPI
+// handle response properly
+// error handling
+// JWT auth
+
+<button onClick={() => toast.success("Test Toast")}>
+  Test Toast
+</button>
+
+
+// Fake login (for now)
+    if (form.email && form.password) {
+      localStorage.setItem("user", JSON.stringify(form))
+
+      navigate("/") // redirect to dashboard
+    }
