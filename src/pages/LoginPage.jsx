@@ -80,6 +80,14 @@ function LoginPage() {
             </span>
           </p>
         </form>
+        <p className="text-[10px] text-gray-400/75 text-center mt-6">
+          <span
+            onClick={() => navigate("/developer/login")}
+            className="cursor-pointer hover:text-gray-500"
+          >
+            dev: dev@mediaplanner.com / dev12345
+          </span>
+        </p>
         {/* <pre>{JSON.stringify(form, null, 2)}</pre> */}
     </>
 
