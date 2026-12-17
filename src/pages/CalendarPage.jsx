@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from "react";
+﻿import { API_BASE_URL } from "@/config/api"
+import { useState, useEffect } from "react";
 import { Plus, Paperclip, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import  "./CalendarPage.css"
@@ -122,7 +123,7 @@ function CalendarPage(){
       };
       console.log(payload)
       try {
-        const res = await fetch("http://127.0.0.1:8000/clientrequest/create", {
+        const res = await fetch(`${API_BASE_URL}/clientrequest/create`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json"
@@ -157,7 +158,7 @@ function CalendarPage(){
      const handleUpdateTask = async () => {
        try {
         const res = await fetch(
-          `http://127.0.0.1:8000/clientrequest/tasks/${expandedTask.id}`, // ✅ FIX
+          `${API_BASE_URL}/clientrequest/tasks/${expandedTask.id}`, // ✅ FIX
           {
             method: "PUT",
             headers: {
@@ -204,7 +205,7 @@ function CalendarPage(){
           return
         }
 
-        const res = await fetch(`http://127.0.0.1:8000/clientrequest/tasks/${userId}/${organizationId}`)
+        const res = await fetch(`${API_BASE_URL}/clientrequest/tasks/${userId}/${organizationId}`)
         const result = await res.json()
 
         console.log("API DATA:", result)
@@ -308,7 +309,7 @@ function CalendarPage(){
 
       try {
         const res = await fetch(
-          `http://127.0.0.1:8000/clientrequest/upload-excel/${userId}/${organizationId}`,
+          `${API_BASE_URL}/clientrequest/upload-excel/${userId}/${organizationId}`,
           {
             method: "POST",
             body: formData

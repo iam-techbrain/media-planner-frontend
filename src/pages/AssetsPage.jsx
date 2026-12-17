@@ -1,3 +1,4 @@
+﻿import { API_BASE_URL } from "@/config/api"
 import { useState, useEffect, useRef  } from "react";
 import { useParams } from "react-router-dom";
 import { Trash2 , FileText, FileSpreadsheet, File, Download, Images, Check, X, RefreshCw } from "lucide-react"; 
@@ -84,7 +85,7 @@ const chatBoxRef = useRef(null);
           formData.append("file_type", "image");
           formData.append("file", img.file);
 
-          const res = await fetch("http://127.0.0.1:8000/taskassests/upload", {
+          const res = await fetch(`${API_BASE_URL}/taskassests/upload`, {
             method: "POST",
             body: formData,
           });
@@ -115,7 +116,7 @@ const chatBoxRef = useRef(null);
           formData.append("file_type", type); // 🔥 important
           formData.append("file", f.file);    // 🔥 direct file
 
-          const res = await fetch("http://127.0.0.1:8000/taskassests/upload", {
+          const res = await fetch(`${API_BASE_URL}/taskassests/upload`, {
             method: "POST",
             body: formData,
           });
@@ -139,7 +140,7 @@ const chatBoxRef = useRef(null);
     const [isDeleting, setIsDeleting] = useState(false);
 
     
-   const BASE_URL = "http://127.0.0.1:8000";
+   const BASE_URL = API_BASE_URL;
 
     // 🔹 STATES
     const [photos, setPhotos] = useState([]);
@@ -173,7 +174,7 @@ const chatBoxRef = useRef(null);
         }
 
         const res = await fetch(
-          `http://127.0.0.1:8000/taskassests/tasks/${userId}/${organizationId}`
+          `${API_BASE_URL}/taskassests/tasks/${userId}/${organizationId}`
         );
 
         const result = await res.json();
@@ -231,7 +232,7 @@ const chatBoxRef = useRef(null);
       try {
         setIsDeleting(true); // 🔥 STOP polling temporarily
         const res = await fetch(
-          `http://127.0.0.1:8000/taskassests/delete/${id}`,
+          `${API_BASE_URL}/taskassests/delete/${id}`,
           {
             method: "DELETE",
             headers: {
@@ -267,7 +268,7 @@ const chatBoxRef = useRef(null);
 
       try {
         const res = await fetch(
-          `http://127.0.0.1:8000/taskassests/delete/${id}`,
+          `${API_BASE_URL}/taskassests/delete/${id}`,
           {
             method: "DELETE",
             headers: {
@@ -297,7 +298,7 @@ const chatBoxRef = useRef(null);
 
       const approveImage = async (id) => {
       try {
-        const res = await fetch(`http://127.0.0.1:8000/taskassests/update/image-approval/${id}`, {
+        const res = await fetch(`${API_BASE_URL}/taskassests/update/image-approval/${id}`, {
           method: "PUT",
           headers: {
             "Content-Type": "application/json"
@@ -328,7 +329,7 @@ const chatBoxRef = useRef(null);
 
     const rejectImage = async (id) => {
       try {
-        await fetch(`http://127.0.0.1:8000/taskassests/update/image-approval/${id}`, {
+        await fetch(`${API_BASE_URL}/taskassests/update/image-approval/${id}`, {
           method: "PUT",
           headers: {
             "Content-Type": "application/json"
@@ -365,7 +366,7 @@ const chatBoxRef = useRef(null);
           : user.organization_id;
 
         const res = await fetch(
-          `http://127.0.0.1:8000/taskassests/update/requestapproval/${userId}/${organizationId}/${activeDay}`,
+          `${API_BASE_URL}/taskassests/update/requestapproval/${userId}/${organizationId}/${activeDay}`,
           {
             method: "PUT",
             headers: {
@@ -399,7 +400,7 @@ const chatBoxRef = useRef(null);
           : user.organization_id;
 
         const res = await fetch(
-          `http://127.0.0.1:8000/taskassests/update/requestapproval/${userId}/${organizationId}/${activeDay}`,
+          `${API_BASE_URL}/taskassests/update/requestapproval/${userId}/${organizationId}/${activeDay}`,
           {
             method: "PUT",
             headers: {
@@ -436,7 +437,7 @@ const chatBoxRef = useRef(null);
           : user.organization_id;
 
         const res = await fetch(
-          `http://127.0.0.1:8000/taskassests/daywisestatus/${userId}/${organizationId}/${activeDay}/?date=${formattedDate}`
+          `${API_BASE_URL}/taskassests/daywisestatus/${userId}/${organizationId}/${activeDay}/?date=${formattedDate}`
         );
 
         const data = await res.json();
@@ -478,7 +479,7 @@ const chatBoxRef = useRef(null);
           ? activeClient?.organization_id
           : user.organization_id;
 
-        await fetch("http://127.0.0.1:8000/comments/comments/add", {
+        await fetch(`${API_BASE_URL}/comments/comments/add`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json"
@@ -512,7 +513,7 @@ const chatBoxRef = useRef(null);
           : user.organization_id;
 
         const res = await fetch(
-          `http://127.0.0.1:8000/comments/comments/${userId}/${organizationId}/${activeDay}?date=${formattedDate}`
+          `${API_BASE_URL}/comments/comments/${userId}/${organizationId}/${activeDay}?date=${formattedDate}`
         );
 
         const result = await res.json();
@@ -625,7 +626,7 @@ return(
               <button
                 onClick={() => {
                   window.open(
-                    `http://127.0.0.1:8000/taskassests/download-zip/${userId}/${organizationId}/${activeDay}`
+                    `${API_BASE_URL}/taskassests/download-zip/${userId}/${organizationId}/${activeDay}`
                   );
                 }}
                 className="flex items-center gap-1 text-sm bg-black text-white px-3 py-1.5 rounded hover:bg-gray-800"
@@ -757,7 +758,7 @@ return(
                   </a> */}
 
                   <a
-                    href={`http://127.0.0.1:8000/taskassests/download/${previewImage.split("/").pop()}`}
+                    href={`${API_BASE_URL}/taskassests/download/${previewImage.split("/").pop()}`}
                     className="absolute bottom-5 bg-white px-4 py-2 rounded shadow"
                   >
                     Download

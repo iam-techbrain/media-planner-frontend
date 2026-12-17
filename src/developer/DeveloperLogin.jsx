@@ -1,9 +1,10 @@
+﻿import { API_BASE_URL } from "@/config/api"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import toast from "react-hot-toast"
 import { Database, Lock, Mail } from "lucide-react"
 
-const API_BASE = "http://127.0.0.1:8000"
+const API_BASE = API_BASE_URL
 
 export default function DeveloperLogin() {
   const [form, setForm] = useState({ email: "", password: "" })

@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from "react";
+﻿import { API_BASE_URL } from "@/config/api"
+import { useState, useEffect } from "react";
 import { Users } from "lucide-react";
 
 function AdminDashboard() {
@@ -17,7 +18,7 @@ function AdminDashboard() {
 
   // 🔥 Total Clients (no date)
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/count_of_total_client")
+    fetch(`${API_BASE_URL}/count_of_total_client`)
       .then((res) => res.json())
       .then((data) => {
         if (data.status) {
@@ -29,7 +30,7 @@ function AdminDashboard() {
 
   // 🔥 Total Assets
   useEffect(() => {
-    fetch(`http://127.0.0.1:8000/count_of_total_client_upload_assets?date=${selectedDate}`)
+    fetch(`${API_BASE_URL}/count_of_total_client_upload_assets?date=${selectedDate}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.status) {
@@ -41,7 +42,7 @@ function AdminDashboard() {
 
   // 🔥 Admin Pending
   useEffect(() => {
-    fetch(`http://127.0.0.1:8000/count_of_admin_aproval_pending?date=${selectedDate}`)
+    fetch(`${API_BASE_URL}/count_of_admin_aproval_pending?date=${selectedDate}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.status) {
@@ -53,7 +54,7 @@ function AdminDashboard() {
 
   // 🔥 Client Pending
   useEffect(() => {
-    fetch(`http://127.0.0.1:8000/count_of_client_aproval_pendding?date=${selectedDate}`)
+    fetch(`${API_BASE_URL}/count_of_client_aproval_pendding?date=${selectedDate}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.status) {

@@ -1,3 +1,4 @@
+﻿import { API_BASE_URL } from "@/config/api"
 import { useEffect, useMemo, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import toast from "react-hot-toast"
@@ -7,7 +8,7 @@ import DeveloperSidebar from "./DeveloperSidebar"
 import DeveloperHeader from "./DeveloperHeader"
 import DeveloperFooter from "./DeveloperFooter"
 
-const API_BASE = "http://127.0.0.1:8000"
+const API_BASE = API_BASE_URL
 
 export default function DeveloperDashboard() {
   const navigate = useNavigate()

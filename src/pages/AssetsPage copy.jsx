@@ -1,4 +1,5 @@
-﻿import { useState, useEffect, useRef  } from "react";
+﻿import { API_BASE_URL } from "@/config/api"
+import { useState, useEffect, useRef  } from "react";
 import { useParams } from "react-router-dom";
 import { Trash2 , FileText, FileSpreadsheet, File, Download, Images  } from "lucide-react"; 
 import JSZip from "jszip";
@@ -81,7 +82,7 @@ export default function AssetsUpload() {
           formData.append("file_type", "image"); // 🔥 important
           formData.append("file", img.file);     // 🔥 direct file
 
-          await fetch("http://127.0.0.1:8000/taskassests/upload", {
+          await fetch(`${API_BASE_URL}/taskassests/upload`, {
             method: "POST",
             body: formData,
           });
@@ -106,7 +107,7 @@ export default function AssetsUpload() {
           formData.append("file_type", type); // 🔥 important
           formData.append("file", f.file);    // 🔥 direct file
 
-          await fetch("http://127.0.0.1:8000/taskassests/upload", {
+          await fetch(`${API_BASE_URL}/taskassests/upload`, {
             method: "POST",
             body: formData,
           });
@@ -173,7 +174,7 @@ export default function AssetsUpload() {
       }
 
       const res = await fetch(
-        `http://127.0.0.1:8000/taskassests/tasks/${userId}/${organizationId}`
+        `${API_BASE_URL}/taskassests/tasks/${userId}/${organizationId}`
       );
 
       const result = await res.json();
@@ -222,7 +223,7 @@ export default function AssetsUpload() {
 
     try {
       const res = await fetch(
-        `http://127.0.0.1:8000/taskassests/delete/${id}`,
+        `${API_BASE_URL}/taskassests/delete/${id}`,
         {
           method: "DELETE",
           headers: {
@@ -255,7 +256,7 @@ export default function AssetsUpload() {
 
   try {
     const res = await fetch(
-      `http://127.0.0.1:8000/taskassests/delete/${id}`,
+      `${API_BASE_URL}/taskassests/delete/${id}`,
       {
         method: "DELETE",
         headers: {
@@ -295,7 +296,7 @@ const handleAdminStatusChange = async () => {
       : user.organization_id;
 
     const res = await fetch(
-      `http://127.0.0.1:8000/taskassests/update/requestapproval/${userId}/${organizationId}/${activeDay}`,
+      `${API_BASE_URL}/taskassests/update/requestapproval/${userId}/${organizationId}/${activeDay}`,
       {
         method: "PUT",
         headers: {
@@ -329,7 +330,7 @@ const handleClientStatusChange = async () => {
       : user.organization_id;
 
     const res = await fetch(
-      `http://127.0.0.1:8000/taskassests/update/requestapproval/${userId}/${organizationId}/${activeDay}`,
+      `${API_BASE_URL}/taskassests/update/requestapproval/${userId}/${organizationId}/${activeDay}`,
       {
         method: "PUT",
         headers: {
@@ -368,7 +369,7 @@ const fetchStatus = async () => {
       : user.organization_id;
 
     const res = await fetch(
-      `http://127.0.0.1:8000/taskassests/daywisestatus/${userId}/${organizationId}/${activeDay}`
+      `${API_BASE_URL}/taskassests/daywisestatus/${userId}/${organizationId}/${activeDay}`
     );
 
     const data = await res.json();
@@ -411,7 +412,7 @@ const handleSend = async () => {
     ? activeClient?.organization_id
     : user.organization_id;
 
-  await fetch("http://127.0.0.1:8000/comments/comments/add", {
+  await fetch(`${API_BASE_URL}/comments/comments/add`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
@@ -443,7 +444,7 @@ const fetchComments = async () => {
     : user.organization_id;
 
   const res = await fetch(
-    `http://127.0.0.1:8000/comments/comments/${userId}/${organizationId}/${activeDay}`
+    `${API_BASE_URL}/comments/comments/${userId}/${organizationId}/${activeDay}`
   );
 
   const result = await res.json();

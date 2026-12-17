@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from "react"
+﻿import { API_BASE_URL } from "@/config/api"
+import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import { Building2, Search } from "lucide-react"
 
@@ -10,7 +11,7 @@ function SelectClient() {
 
   // 🔥 FETCH CLIENTS FROM API
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/clientrequest/allclients")
+    fetch(`${API_BASE_URL}/clientrequest/allclients`)
       .then(res => res.json())
       .then(data => {
         console.log("API DATA:", data)

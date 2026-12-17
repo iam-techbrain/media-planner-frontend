@@ -1,4 +1,5 @@
-﻿import { useState } from "react"
+﻿import { API_BASE_URL } from "@/config/api"
+import { useState } from "react"
 import toast from "react-hot-toast"
 import { useNavigate } from "react-router-dom"
 
@@ -24,7 +25,7 @@ function LoginPage() {
         return
     }
     try {
-        const response = await fetch("http://127.0.0.1:8000/auth/login", {
+        const response = await fetch(`${API_BASE_URL}/auth/login`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
